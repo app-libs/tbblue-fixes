@@ -1,0 +1,11 @@
+#autostart 10
+10 ; Issue 149 test: shipped .bmpload, then fixed .bmpload2
+20 LAYER 2,1: CLS
+30 LAYER 0: PAPER 0: INK 7: BRIGHT 1: CLS: PALETTE OVER 0: LAYER OVER 4: PRINT AT 1,1;"Key 1: shipped .bmpload"
+40 PAUSE 0
+50 .bmpload test149.bmp
+60 PRINT AT 1,1; PAPER 0; BRIGHT 1; INK 7;"SHIPPED. Next key: fixed"
+70 PAUSE 0
+80 .bmpload2 test149.bmp
+90 PRINT AT 1,1; PAPER 0; BRIGHT 1; INK 7;"FIXED"
+100 PAUSE 0

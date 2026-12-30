@@ -1,0 +1,4 @@
+*.asm -text
+*.patch -text
+BMPLOAD binary
+*.bas binary

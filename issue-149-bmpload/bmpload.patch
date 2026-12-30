@@ -1,0 +1,46 @@
+diff --git a/src/asm/BMPLOAD/bmpload.asm b/src/asm/BMPLOAD/bmpload.asm
+index 1c439f4..92a41e3 100644
+--- a/src/asm/BMPLOAD/bmpload.asm
++++ b/src/asm/BMPLOAD/bmpload.asm
+@@ -19,6 +19,7 @@ FA_APPEND    equ $06
+ FA_OVERWRITE equ $0E
+ 
+ SPRITE_CONTROL_REGISTER			equ $15		;Enables/disables Sprites and Lores Layer, and chooses priority of sprites and Layer 2.
++GLOBAL_TRANSPARENCY_REGISTER		equ $14		;Transparent colour (default $e3, can be changed with PALETTE OVER)
+ PALETTE_INDEX_REGISTER			equ $40		;Chooses a ULANext palette number to configure.
+ PALETTE_VALUE_REGISTER			equ $41		;Used to upload 8-bit colors to the ULANext palette.
+ PALETTE_FORMAT_REGISTER			equ $42
+@@ -121,11 +122,7 @@ loadbmp
+ 	ld a,($5b5c):and 7:add a,a:NEXTREG_A MMU_REGISTER_6
+ 	ld	bc,4667:ld a,2:out (c),a
+ 	ld a, GRAPHIC_PRIORITIES_SUL + GRAPHIC_SPRITES_VISIBLE:SetSpriteControlRegister		; set image priorities
+-	; set transparency on ULA
+-	NEXTREG_nn PALETTE_CONTROL_REGISTER, 0
+-	NEXTREG_nn PALETTE_CONTROL_REGISTER, 0
+-	NEXTREG_nn PALETTE_INDEX_REGISTER, 	$18
+-	NEXTREG_nn PALETTE_VALUE_REGISTER, 	$e3
++	call setulatransp
+ 	ld hl,$4000:ld de,$4001:ld bc,$17ff:ld (hl),l:ldir
+ 	ld hl,$5800:ld de,$5801:ld bc,$2ff:ld (hl),$47:ldir
+ 	xor a:out (254),a
+@@ -139,12 +136,16 @@ fileError
+ 	ld a,($5b5c):and 7:add a,a:NEXTREG_A MMU_REGISTER_6
+ 	ld	bc,4667:xor a:out (c),a
+ 	ld a, GRAPHIC_PRIORITIES_SUL + GRAPHIC_SPRITES_VISIBLE:SetSpriteControlRegister		; set image priorities
+-	; set transparency on ULA
+-	NEXTREG_nn PALETTE_CONTROL_REGISTER, 0
++	call setulatransp
++	ld sp,(stackptr)
++	ret
++;-------------
++; make bright black paper transparent on ULA, using the current transparent colour
++setulatransp
+ 	NEXTREG_nn PALETTE_CONTROL_REGISTER, 0
+ 	NEXTREG_nn PALETTE_INDEX_REGISTER, 	$18
+-	NEXTREG_nn PALETTE_VALUE_REGISTER, 	$e3
+-	ld sp,(stackptr)
++	ld bc,$243b:ld a,GLOBAL_TRANSPARENCY_REGISTER:out (c),a:inc b:in a,(c)
++	NEXTREG_A PALETTE_VALUE_REGISTER
+ 	ret
+ ;-------------
+ setdrv
