@@ -22,7 +22,9 @@ The installed `.bmpload` also works for the program in the issue with one of the
 - `test/`: a test program (`test149.bas`, listing in `test149.txt`), picture and expected screens.
 
 ## Tested
-In the ZEsarUX emulator with NextZXOS 2.10a. **Not yet tested on a real Next.**
+- **On hardware:** an N-GO board, core 3.02.00, NextZXOS 2.10. The test program below was run once: `.bmpload` gave magenta,
+  `.bmpload2` gave the picture. That is the `PALETTE OVER 0` case only.
+- **In the ZEsarUX emulator**, NextZXOS 2.10a: all the cases in this table, and the two workarounds above.
 
 | Case | `.bmpload` | `.bmpload2` |
 |---|---|---|
@@ -38,6 +40,6 @@ Known: run without a file name, `.bmpload2` prints the original help text, which
 
 ## Run the test
 Copy `BMPLOAD2` to `/dot`, and `test149.bas` and `test149.bmp` to the root of the card. Start `test149.bas` from
-the Browser. The first key runs the installed `.bmpload`, the second runs `.bmpload2`.
+the Browser. The screen is plain white at first. The first key runs the installed `.bmpload`, the second runs `.bmpload2`.
 
 ![left: .bmpload, right: .bmpload2](test/expected.png)
