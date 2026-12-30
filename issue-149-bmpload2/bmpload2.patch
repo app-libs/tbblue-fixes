@@ -1,7 +1,10 @@
-diff --git a/src/asm/BMPLOAD/bmpload.asm b/src/asm/BMPLOAD/bmpload.asm
-index 1c439f4..92a41e3 100644
+diff --git a/src/asm/BMPLOAD/bmpload.asm b/src/asm/BMPLOAD2/bmpload2.asm
+similarity index 94%
+copy from src/asm/BMPLOAD/bmpload.asm
+copy to src/asm/BMPLOAD2/bmpload2.asm
+index 1c439f4..7fffd2e 100644
 --- a/src/asm/BMPLOAD/bmpload.asm
-+++ b/src/asm/BMPLOAD/bmpload.asm
++++ b/src/asm/BMPLOAD2/bmpload2.asm
 @@ -19,6 +19,7 @@ FA_APPEND    equ $06
  FA_OVERWRITE equ $0E
  
@@ -44,3 +47,18 @@ index 1c439f4..92a41e3 100644
  	ret
  ;-------------
  setdrv
+@@ -206,12 +207,12 @@ palette		db	0
+ 
+ 	IFDEF testing
+ 
+-	savesna "bmpload.sna",start
++	savesna "bmpload2.sna",start
+ 
+ 	ELSE
+ 
+ last
+-	savebin "BMPLOAD",start,last-start
++	savebin "BMPLOAD2",start,last-start
+ 
+ 	ENDIF
+ 

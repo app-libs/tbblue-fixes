@@ -207,12 +207,12 @@ palette		db	0
 
 	IFDEF testing
 
-	savesna "bmpload.sna",start
+	savesna "bmpload2.sna",start
 
 	ELSE
 
 last
-	savebin "BMPLOAD",start,last-start
+	savebin "BMPLOAD2",start,last-start
 
 	ENDIF
 

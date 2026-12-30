@@ -5,6 +5,6 @@ the patched source, the built file and a small test. Unofficial: these are propo
 
 | Folder | Issue | What it fixes |
 |---|---|---|
-| [issue-149-bmpload](issue-149-bmpload) | [149](https://gitlab.com/thesmog358/tbblue/-/work_items/149) | `.bmpload` shows magenta instead of the picture if the transparent colour isn't the default |
+| [issue-149-bmpload2](issue-149-bmpload2) | [149](https://gitlab.com/thesmog358/tbblue/-/work_items/149) | `.bmpload2`: a version of `.bmpload` that works when the transparent colour isn't the default |
 
 See [LICENSE.md](LICENSE.md) for the terms.

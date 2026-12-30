@@ -1,7 +1,7 @@
 # Licence
 
-`bmpload.asm` and `BMPLOAD` are by Jim Bagley, from `src/asm/BMPLOAD` in the tbblue distribution, with the change shown in
-`bmpload.patch`. That source has no licence of its own; the
+`bmpload2.asm` and `BMPLOAD2` are based on `.bmpload` by Jim Bagley, from `src/asm/BMPLOAD` in the tbblue distribution, with the change shown in
+`bmpload2.patch`. That source has no licence of its own; the
 [distribution's licence](https://gitlab.com/thesmog358/tbblue/-/blob/master/LICENSE.md) puts software with source under `/src`
 and no separate licence under the MIT licence.
 
